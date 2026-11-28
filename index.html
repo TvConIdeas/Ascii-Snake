@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- * ------ METADATOS Y ESTILOS ------ -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#141310">
+    <meta name="description" content="Un Snake clásico hecho con caracteres ASCII, listo para jugar en el navegador.">
+    <title>ASCII Snake — TvConIdeas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/snake-ascii.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+    <main class="page-shell">
+        <!-- ! ------ ENCABEZADO Y MARCA ------ -->
+        <header class="site-header">
+            <a class="brand" href="./" aria-label="ASCII Snake, inicio">
+                <span class="brand-mark">&gt;_</span> TvConIdeas
+            </a>
+            <span class="header-status">
+                <span class="status-light" aria-hidden="true"></span> SISTEMA ACTIVO
+            </span>
+        </header>
+
+        <!-- ! ------ PRESENTACIÓN Y JUEGO ------ -->
+        <section class="game-layout" aria-labelledby="game-title">
+            <div class="game-intro">
+                <p class="eyebrow">JUEGO CLÁSICO · 8-BIT ASCII</p>
+                <h1 id="game-title">ASCII <span>Snake</span></h1>
+                <p class="intro-copy">Come, crece y no te cruces con tu propia cola.</p>
+            </div>
+
+            <section class="game-panel" aria-label="Partida de Snake">
+                <div class="panel-topline">
+                    <span>TERMINAL / SNAKE.EXE</span>
+                    <span id="game-status" class="game-status" aria-live="polite">EN JUEGO</span>
+                </div>
+                <div class="score-row" aria-label="Marcadores">
+                    <div class="score-card">
+                        <span class="score-label">PUNTAJE</span>
+                        <strong id="score">0000</strong>
+                    </div>
+                    <div class="score-card">
+                        <span class="score-label">RÉCORD</span>
+                        <strong id="best-score">0000</strong>
+                    </div>
+                    <label class="difficulty-control" for="difficulty">
+                        <span class="score-label">VELOCIDAD</span>
+                        <select id="difficulty" aria-label="Elegir velocidad">
+                            <option value="slow">Lenta</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="fast">Rápida</option>
+                        </select>
+                    </label>
+                    <label class="difficulty-control" for="board-size">
+                        <span class="score-label">TABLERO</span>
+                        <select id="board-size" aria-label="Elegir tamaño del tablero">
+                            <option value="small">Small</option>
+                            <option value="standard" selected>Standard</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="board-frame">
+                    <pre id="game-board" class="game-board" role="img" aria-label="Tablero ASCII de Snake"></pre>
+                    <div id="game-overlay" class="game-overlay" hidden>
+                        <p id="overlay-kicker" class="overlay-kicker">PAUSA</p>
+                        <h2 id="overlay-title">Partida pausada</h2>
+                        <p id="overlay-message">Presiona P o el botón para continuar.</p>
+                        <button id="overlay-action" class="button button-primary" type="button">Continuar</button>
+                    </div>
+                </div>
+
+                <div class="game-actions">
+                    <button id="pause-button" class="button button-secondary" type="button" aria-label="Pausar partida">
+                        Ⅱ <span>Pausar</span>
+                    </button>
+                    <button id="restart-button" class="button button-secondary" type="button">
+                        ↻ <span>Reiniciar</span>
+                    </button>
+                </div>
+                <p id="live-message" class="sr-only" aria-live="polite"></p>
+            </section>
+
+            <!-- ? ------ CONTROLES TÁCTILES ------ -->
+            <section class="touch-controls" aria-label="Controles táctiles">
+                <button class="direction-button direction-up" data-direction="up" type="button" aria-label="Arriba">↑</button>
+                <button class="direction-button direction-left" data-direction="left" type="button" aria-label="Izquierda">←</button>
+                <button class="direction-button direction-down" data-direction="down" type="button" aria-label="Abajo">↓</button>
+                <button class="direction-button direction-right" data-direction="right" type="button" aria-label="Derecha">→</button>
+            </section>
+
+            <!-- ! ------ PIE Y CRÉDITOS ------ -->
+            <footer class="help-row">
+                <p><kbd>← ↑ → ↓</kbd> / <kbd>W A S D</kbd> mover <span>·</span> <kbd>P</kbd> pausar <span>·</span> <kbd>R</kbd> reiniciar</p>
+                <p class="credit">
+                    Hecho por <a href="https://tvconideas.github.io/MyPage/" target="_blank" rel="noopener noreferrer">TvConIdeas</a>
+                </p>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>

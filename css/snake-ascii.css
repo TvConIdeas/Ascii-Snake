@@ -1,0 +1,137 @@
+/* ! ------ TABLERO Y ESTADOS DE JUEGO ------ */
+.board-frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: max-content;
+    max-width: 100%;
+    min-height: 0;
+    margin-inline: auto;
+    padding: 10px;
+    overflow: hidden;
+    border: 4px solid var(--frame-mid);
+    border-radius: 2px;
+    background: var(--screen);
+    box-shadow: inset 0 0 32px #0009, 0 0 0 2px var(--frame-dark), 0 0 0 5px var(--frame-light);
+    touch-action: none;
+}
+.game-board {
+    margin: 0;
+    padding: 0;
+    color: #858f75;
+    font-family: "Press Start 2P", "Lucida Console", Monaco, monospace;
+    font-size: clamp(9px, 2.7vw, 17px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: pre;
+    user-select: none;
+}
+.game-board span {
+    display: inline-grid;
+    width: 1em;
+    height: 1em;
+    place-items: center;
+    line-height: 1;
+    vertical-align: top;
+}
+.game-board .snake-head {
+    color: var(--green);
+    text-shadow: 0 0 9px #08ff1890;
+}
+.game-board .snake-body {
+    color: #b0cf83;
+}
+.game-board .food {
+    color: var(--amber);
+    text-shadow: 0 0 8px #f3bd6380;
+}
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 20px;
+    text-align: center;
+    background: #11120eed;
+    animation: overlay-in .18s ease-out;
+}
+.game-overlay[hidden] {
+    display: none;
+}
+.overlay-kicker {
+    margin: 0;
+    color: var(--green);
+    font-size: .62rem;
+    letter-spacing: .16em;
+}
+.game-overlay[data-state="over"] .overlay-kicker, .game-overlay[data-state="won"] .overlay-kicker {
+    color: var(--amber);
+}
+.game-overlay h2 {
+    margin: 0;
+    font-size: clamp(1.1rem, 5vw, 1.55rem);
+}
+.game-overlay p:not(.overlay-kicker) {
+    margin: 0 0 4px;
+    color: #aaa596;
+    font-size: .72rem;
+}
+.touch-controls {
+    width: 174px;
+    margin: 16px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(2, 46px);
+    justify-content: center;
+    gap: 5px;
+}
+.direction-button {
+    border: 1px solid #454136;
+    border-radius: 2px;
+    color: var(--green);
+    background: #201e19;
+    font-size: 1.15rem;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.direction-button:active {
+    background: #343a29;
+    transform: scale(.96);
+}
+.direction-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+.direction-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+.direction-down {
+    grid-column: 2;
+    grid-row: 2;
+}
+.direction-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 700px), (pointer: coarse) {
+    .touch-controls {
+        display: grid;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-board {
+        font-size: clamp(8px, 2.55vw, 12px);
+    }
+    .board-frame {
+        padding: 7px;
+    }
+}
